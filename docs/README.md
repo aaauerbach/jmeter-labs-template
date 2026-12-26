@@ -23,22 +23,23 @@
 12. [Como rodar os cenários completos](como_rodar_testes.md) — comandos de `tests/`.
 13. [Analisar resultados](analisar_resultados.md) — p95, p99, erro e dashboard.
 14. [Gravação de requisições](guia_gravacao_jmeter_recording_controller.md) — quando o fluxo vier do navegador.
+15. [Recursos estáticos](recursos_estaticos.md) — CSS, JS, imagens, download paralelo e filtros da gravação.
 
 ### Operação
 
-15. [Boas práticas](boas_praticas.md) — hábitos de script, carga e relatório.
-16. [Plugins](jmeter_plugins.md) — Plugins Manager e Ultimate Thread Group.
-17. [Uso ético dos sites compartilhados](uso_etico_sites_compartilhados.md) — carga baixa nos ambientes públicos.
-18. [Troubleshooting](troubleshooting.md) — problemas comuns.
+16. [Boas práticas](boas_praticas.md) — hábitos de script, carga e relatório.
+17. [Plugins](jmeter_plugins.md) — Plugins Manager e Ultimate Thread Group.
+18. [Uso ético dos sites compartilhados](uso_etico_sites_compartilhados.md) — carga baixa nos ambientes públicos.
+19. [Troubleshooting](troubleshooting.md) — problemas comuns.
 
 ### Avançado
 
-19. [CI, Maven, Taurus e monitoramento](avancado_ci_maven_taurus.md) — depois do laboratório local.
-20. [Referências da comunidade](referencias_repositorios.md) — o que foi estudado em repositórios públicos.
+20. [CI, Maven, Taurus e monitoramento](avancado_ci_maven_taurus.md) — depois do laboratório local.
+21. [Referências da comunidade](referencias_repositorios.md) — o que foi estudado em repositórios públicos.
 
 ### Prática
 
-21. [Atividades](../atividades/README.md) — 12 exercícios, do laboratório à prova de autonomia.
+22. [Atividades](../atividades/README.md) — 12 exercícios, do laboratório à prova de autonomia.
 
 ## Mapa rápido
 
@@ -50,6 +51,8 @@
 | Rodar um exemplo agora | [como_rodar_exemplos.md](como_rodar_exemplos.md) |
 | Rodar uma jornada completa | [como_rodar_testes.md](como_rodar_testes.md) |
 | Montar um teste novo | [montar_plano_na_gui.md](montar_plano_na_gui.md) e `tests/_modelo/plano_base.jmx` |
+| Baixar CSS, JS e imagem como o navegador | [recursos_estaticos.md](recursos_estaticos.md) |
+| Filtrar a gravação | [guia_gravacao_jmeter_recording_controller.md](guia_gravacao_jmeter_recording_controller.md) e [recursos_estaticos.md](recursos_estaticos.md) |
 | Começar um projeto novo | Branch `projeto-base`, só com as pastas necessárias |
 | Calcular usuários e duração | [dimensionar_carga.md](dimensionar_carga.md) |
 | Ler o dashboard | [analisar_resultados.md](analisar_resultados.md) |

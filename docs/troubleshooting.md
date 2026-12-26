@@ -134,6 +134,30 @@ Problemas comuns ao usar este template. Voltar ao [índice da documentação](RE
 2. Envie o corpo `{"sessionId":"...","cart":[{"id":1,"quantity":1}]}`.
 3. O checkout usa o mesmo corpo do carrinho.
 
+## A home não baixa CSS nem imagem
+
+**Sintoma:** o sampler da página responde, mas o View Results Tree não mostra os arquivos estáticos.
+
+**O que fazer:**
+
+1. No sampler da home, aba **Advanced**, marque **Retrieve All Embedded Resources from HTML Files**.
+2. Marque **Use concurrent pool** e use **Size** `6`.
+3. Confira se **URLs must match** não está restrito demais.
+4. Rode de novo com 1 usuário. O método está em [recursos_estaticos.md](recursos_estaticos.md).
+
+## A gravação trouxe analytics, CSS e imagem
+
+**Sintoma:** o Controlador de Gravação enche de arquivos estáticos e chamadas de terceiros.
+
+**O que fazer:**
+
+1. Pare o proxy.
+2. Em **Requests Filtering**, clique em **Add suggested Excludes**.
+3. Acrescente padrões de analytics, tag manager e redes sociais.
+4. Se o arquivo tiver query depois da extensão, termine o padrão com `.*`.
+5. Clique em **Restart** e grave de novo.
+6. Se a página precisar desses arquivos na carga, baixe-os pelo sampler da home, não como sampler gravado um a um.
+
 ## Ainda falhou
 
 1. Abra `jmeter.log` na pasta do cenário.

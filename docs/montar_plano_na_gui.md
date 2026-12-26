@@ -20,7 +20,7 @@ Crie, nesta ordem:
 2. **Thread Group** — botão direito no Test Plan → Add → Threads (Users) → Thread Group.
 3. **HTTP Request Defaults** — Add → Config Element → HTTP Request Defaults.
 4. **HTTP Cookie Manager** — Add → Config Element → HTTP Cookie Manager.
-5. **HTTP Cache Manager** — Add → Config Element → HTTP Cache Manager.
+5. **HTTP Cache Manager** — Add → Config Element → HTTP Cache Manager. Ele evita baixar de novo CSS e imagem que o navegador já teria em cache.
 6. **HTTP Request** — Add → Sampler → HTTP Request.
 7. **Response Assertion** — botão direito no sampler → Add → Assertions → Response Assertion.
 
@@ -58,6 +58,8 @@ Exemplo de busca no BlazeDemo:
 - Parameters: `fromPort` e `toPort`
 
 Dê nomes de transação, não nomes genéricos. `POST Buscar voos` é melhor do que `HTTP Request`.
+
+Se o objetivo for o carregamento da página, abra o sampler da home, vá em **Advanced**, marque **Retrieve All Embedded Resources from HTML Files**, marque **Use concurrent pool** e use tamanho `6`. O método está em [recursos_estaticos.md](recursos_estaticos.md). Os exemplos deste template medem a jornada e deixam essa opção desligada.
 
 ## 6. CSV Data Set Config
 

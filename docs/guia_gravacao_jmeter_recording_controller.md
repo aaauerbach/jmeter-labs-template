@@ -25,7 +25,11 @@ Voltar ao [índice da documentação](README.md).
 5. No **Servidor HTTP Proxy**:
    - Defina a **Porta** (ex.: `8888`).
    - Em **Controlador Alvo** (*Target Controller*), selecione o **Controlador de Gravação** criado no passo 3.
-   - Opcional: configure filtros de inclusão/exclusão para evitar gravar arquivos estáticos desnecessários (`.png`, `.css`, `.woff2`, telemetria etc.).
+   - Abra a aba **Requests Filtering**.
+   - Em **URL Patterns to Exclude**, clique em **Add suggested Excludes**.
+   - Acrescente URLs de terceiros, como analytics, tag manager e redes sociais.
+   - Se quiser gravar só o sistema sob teste, preencha **URL Patterns to Include** com o domínio.
+   - O método completo está em [recursos_estaticos.md](recursos_estaticos.md).
 
 ---
 
@@ -77,17 +81,20 @@ Se o proxy ficar ligado ou o certificado falhar, siga [troubleshooting.md](troub
 
 A gravação ainda não é um teste de carga. Antes de executar:
 
-1. Apague chamadas de analytics, ads, fontes e arquivos estáticos que não fazem parte do cenário.
-2. Troque valores dinâmicos, como token, cookie e id, por variáveis. O método está em [massa_csv_correlacao_assertions.md](massa_csv_correlacao_assertions.md).
-3. Adicione **HTTP Request Defaults**, **Cookie Manager**, **Cache Manager** e *timers*.
-4. Inclua assertions de código HTTP e, se houver SLA, de duração.
-5. Desative **View Results Tree** antes da carga.
-6. Salve o plano em `tests/<estrategia>/` com nome sem espaço e sem acento.
-7. Rode primeiro um smoke com 1 usuário. Depois aumente a carga só no ambiente autorizado.
+1. Apague chamadas de analytics, ads, fontes e arquivos estáticos que o filtro não removeu.
+2. Se o objetivo for o carregamento da página, deixe o sampler da home com **Retrieve All Embedded Resources** e download paralelo `6`. Não mantenha, ao mesmo tempo, um sampler gravado para cada CSS ou imagem. Veja [recursos_estaticos.md](recursos_estaticos.md).
+3. Troque valores dinâmicos, como token, cookie e id, por variáveis. O método está em [massa_csv_correlacao_assertions.md](massa_csv_correlacao_assertions.md).
+4. Adicione **HTTP Request Defaults**, **Cookie Manager**, **Cache Manager** e *timers*.
+5. Inclua assertions de código HTTP e, se houver SLA, de duração.
+6. Desative **View Results Tree** antes da carga.
+7. Salve o plano em `tests/<estrategia>/` com nome sem espaço e sem acento.
+8. Rode primeiro um smoke com 1 usuário. Depois aumente a carga só no ambiente autorizado.
 
 ---
 
 ## Dicas rápidas de manutenção
 
+- **Filtro na gravação:** use **Add suggested Excludes** e exclua URL de terceiros antes de navegar.
+- **Recursos estáticos:** grave o clique da página. Na reprodução, o sampler da home pode baixar CSS, JS e imagem em paralelo. Detalhes em [recursos_estaticos.md](recursos_estaticos.md).
 - **Correlação e limpeza:** revise as amostras gravadas para remover chamadas de analytics/ads, parametrizar tokens/cookies dinâmicos e adicionar *Timers* antes de rodar carga.
 - **Repositório:** não versione certificados gerados nem arquivos `.jtl`/`.log` de gravação. O `.gitignore` da raiz já cobre esses arquivos.

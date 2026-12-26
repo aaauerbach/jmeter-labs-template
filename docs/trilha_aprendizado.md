@@ -69,8 +69,10 @@ scripts\executar.cmd examples\smoke smoke_blazedemo.jmx
 ### 9. Gravação e limpeza
 
 - Leia [guia_gravacao_jmeter_recording_controller.md](guia_gravacao_jmeter_recording_controller.md).
+- Leia [recursos_estaticos.md](recursos_estaticos.md).
 - Abra `examples/gravacao/gravacao_limpa_blazedemo.jmx`.
 - Exercício: liste o que uma gravação bruta costuma trazer a mais (CSS, imagens, nomes genéricos).
+- Exercício: diga quando a home deve baixar recursos embutidos e quando o plano deve medir só a jornada.
 
 ### 10. Dimensionar a carga
 

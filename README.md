@@ -80,6 +80,7 @@ Os sites usados são ambientes públicos de estudo. Mantenha a carga baixa. Veja
 | [docs/analisar_resultados.md](docs/analisar_resultados.md) | p95, p99, erro e dashboard |
 | [docs/como_rodar_exemplos.md](docs/como_rodar_exemplos.md) | Aulas curtas em `examples/` |
 | [docs/como_rodar_testes.md](docs/como_rodar_testes.md) | Cenários completos em `tests/` |
+| [docs/recursos_estaticos.md](docs/recursos_estaticos.md) | CSS, JS, imagens e filtros da gravação |
 
 A lista completa está em [docs/README.md](docs/README.md).
 

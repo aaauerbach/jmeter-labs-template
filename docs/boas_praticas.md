@@ -22,6 +22,8 @@ Voltar ao [índice](README.md).
 - Use Cookie Manager em jornada com sessão.
 - Coloque login em Once Only Controller quando a sessão durar a thread inteira.
 - Agrupe a jornada em Transaction Controller.
+- Decida se o teste baixa recurso estático. Jornada de negócio mede HTML e API. Carregamento de página usa recursos embutidos, download paralelo e cache. Veja [recursos_estaticos.md](recursos_estaticos.md).
+- Na gravação, use **Add suggested Excludes** e exclua URL de terceiros antes de navegar.
 
 ## Carga
 
