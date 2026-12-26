@@ -84,7 +84,7 @@ A gravação ainda não é um teste de carga. Antes de executar:
 1. Apague chamadas de analytics, ads, fontes e arquivos estáticos que o filtro não removeu.
 2. Se o objetivo for o carregamento da página, deixe o sampler da home com **Retrieve All Embedded Resources** e download paralelo `6`. Não mantenha, ao mesmo tempo, um sampler gravado para cada CSS ou imagem. Veja [recursos_estaticos.md](recursos_estaticos.md).
 3. Troque valores dinâmicos, como token, cookie e id, por variáveis. O método está em [massa_csv_correlacao_assertions.md](massa_csv_correlacao_assertions.md).
-4. Adicione **HTTP Request Defaults**, **Cookie Manager**, **Cache Manager** e *timers*.
+4. Adicione **HTTP Request Defaults**, **Cookie Manager**, **Cache Manager** e *timers*. A sessão de login está em [sessao_login.md](sessao_login.md).
 5. Inclua assertions de código HTTP e, se houver SLA, de duração.
 6. Desative **View Results Tree** antes da carga.
 7. Salve o plano em `tests/<estrategia>/` com nome sem espaço e sem acento.

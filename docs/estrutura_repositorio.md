@@ -68,6 +68,8 @@ Pastas da `projeto-base`: `config/`, `data/`, `docs/`, `tests/`, `fragments/`, `
 
 `atividades/` e `examples/` permanecem nesta `main`. A primeira é o caderno de exercícios. A segunda guarda as aulas curtas por estratégia.
 
+Agentes de IA leem [AGENTS.md](../AGENTS.md). Quando o pedido for um repositório novo, partem da branch `projeto-base`.
+
 ## Como criar um teste novo
 
 1. Preencha [modelo_plano_de_teste.md](modelo_plano_de_teste.md).

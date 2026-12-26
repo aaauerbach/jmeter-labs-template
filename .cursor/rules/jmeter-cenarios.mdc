@@ -1,0 +1,16 @@
+---
+description: Padrão deste repositório para estudar o template e criar cenários JMeter
+alwaysApply: true
+---
+
+# Cenários JMeter
+
+Siga `AGENTS.md` antes de criar ou alterar um teste.
+
+- Projeto novo parte da branch `projeto-base`.
+- Copie `tests/_modelo/plano_base.jmx` para `tests/<estrategia>/`.
+- CSV em `data/`, caminho `../../data/arquivo.csv`, propriedades `${__P(...)}`.
+- Login segue `docs/sessao_login.md`. Página completa segue `docs/recursos_estaticos.md`.
+- Smoke com 1 usuário antes de qualquer carga.
+- Site compartilhado fica com carga baixa.
+- Não versione `.jtl`, `.log`, HTML, senha real nem token.

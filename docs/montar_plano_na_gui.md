@@ -19,7 +19,7 @@ Crie, nesta ordem:
 1. **Test Plan** — já existe ao abrir.
 2. **Thread Group** — botão direito no Test Plan → Add → Threads (Users) → Thread Group.
 3. **HTTP Request Defaults** — Add → Config Element → HTTP Request Defaults.
-4. **HTTP Cookie Manager** — Add → Config Element → HTTP Cookie Manager.
+4. **HTTP Cookie Manager** — Add → Config Element → HTTP Cookie Manager. Ele guarda o cookie do login e reenvia nas páginas seguintes.
 5. **HTTP Cache Manager** — Add → Config Element → HTTP Cache Manager. Ele evita baixar de novo CSS e imagem que o navegador já teria em cache.
 6. **HTTP Request** — Add → Sampler → HTTP Request.
 7. **Response Assertion** — botão direito no sampler → Add → Assertions → Response Assertion.
@@ -48,6 +48,8 @@ Preencha:
 - Port: `443`
 
 Os samplers filhos herdam o host. No sampler, deixe só o path, por exemplo `/reserve.php`.
+
+A lista completa para manter sessão — cabeçalho, padrões, autorização, cookie, cache e DNS — está em [sessao_login.md](sessao_login.md).
 
 ## 5. Sampler HTTP
 
@@ -121,7 +123,7 @@ Login costuma acontecer uma vez por usuário virtual.
 
 Add → Logic Controller → Once Only Controller.
 
-Coloque o login dentro dele. As iterações seguintes reaproveitam cookie ou token.
+Coloque o login dentro dele. As iterações seguintes reaproveitam cookie ou token. Veja [sessao_login.md](sessao_login.md).
 
 ## 12. Listeners
 

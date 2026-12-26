@@ -59,7 +59,10 @@ scripts\executar.cmd examples\smoke smoke_blazedemo.jmx
 ### 7. Massa, correlação e assertions
 
 - Leia [massa_csv_correlacao_assertions.md](massa_csv_correlacao_assertions.md).
+- Leia [sessao_login.md](sessao_login.md).
 - Exercício: abra `examples/spike/spike_quickpizza.jmx` e ache o JSON Extractor do token.
+- Exercício: diga quais componentes da lista HTTP mantêm a sessão e quais só cuidam de cache.
+- Exercício: explique por que captcha e campo oculto impedem um login gravado de funcionar.
 
 ### 8. Jornada completa
 

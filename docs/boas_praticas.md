@@ -20,7 +20,10 @@ Voltar ao [índice](README.md).
 - Correlacione todo id, token e campo oculto.
 - Valide código e corpo.
 - Use Cookie Manager em jornada com sessão.
+- Envie token no Header Manager quando a API pedir `Authorization`.
+- Use Authorization Manager só quando o servidor abrir a caixa de usuário e senha.
 - Coloque login em Once Only Controller quando a sessão durar a thread inteira.
+- A lista desses componentes está em [sessao_login.md](sessao_login.md).
 - Agrupe a jornada em Transaction Controller.
 - Decida se o teste baixa recurso estático. Jornada de negócio mede HTML e API. Carregamento de página usa recursos embutidos, download paralelo e cache. Veja [recursos_estaticos.md](recursos_estaticos.md).
 - Na gravação, use **Add suggested Excludes** e exclua URL de terceiros antes de navegar.

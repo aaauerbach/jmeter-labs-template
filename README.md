@@ -11,6 +11,27 @@ O material cobre o caminho do primeiro smoke até o cenário completo de equipe:
 3. Faça as [atividades práticas](atividades/README.md) na ordem.
 4. Quando for criar um teste novo, copie `tests/_modelo/plano_base.jmx`.
 5. Para começar um projeto novo, use a branch `projeto-base`.
+6. Agentes de IA devem seguir [AGENTS.md](AGENTS.md) antes de criar um cenário.
+
+## Agentes de IA
+
+`AGENTS.md` é a instrução comum. Os outros arquivos só apontam para ela, para cada ferramenta ler o mesmo padrão.
+
+| Ferramenta | Arquivo |
+| --- | --- |
+| Codex, Cursor, Copilot, Cline, Junie, Windsurf | `AGENTS.md` |
+| Cursor | `.cursor/rules/jmeter-cenarios.mdc` e `.cursor/skills/jmeter-cenarios/SKILL.md` |
+| Claude Code | `CLAUDE.md` |
+| Gemini | `GEMINI.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Cline | `.clinerules/jmeter.md` |
+| Windsurf | `.windsurf/rules/jmeter.md` |
+| Junie | `.junie/AGENTS.md` |
+| Amazon Q | `.amazonq/rules/jmeter.md` |
+| Continue | `.continue/rules/jmeter.md` |
+| Aider | `CONVENTIONS.md` |
+
+Projeto novo parte da branch `projeto-base`. O cenário novo copia `tests/_modelo/plano_base.jmx` e começa com smoke de 1 usuário.
 
 ## Branch `projeto-base`
 
@@ -81,6 +102,7 @@ Os sites usados são ambientes públicos de estudo. Mantenha a carga baixa. Veja
 | [docs/como_rodar_exemplos.md](docs/como_rodar_exemplos.md) | Aulas curtas em `examples/` |
 | [docs/como_rodar_testes.md](docs/como_rodar_testes.md) | Cenários completos em `tests/` |
 | [docs/recursos_estaticos.md](docs/recursos_estaticos.md) | CSS, JS, imagens e filtros da gravação |
+| [docs/sessao_login.md](docs/sessao_login.md) | Cookie, cabeçalho, token, captcha e sessão |
 
 A lista completa está em [docs/README.md](docs/README.md).
 

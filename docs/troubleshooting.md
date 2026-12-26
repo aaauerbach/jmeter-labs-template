@@ -28,6 +28,7 @@ Problemas comuns ao usar este template. Voltar ao [índice da documentação](RE
 2. O Header Manager da pizza precisa enviar `Token ${token}`.
 3. Se o `.jtl` mostrar `token_NAO_ENCONTRADO`, o JSON Extractor não achou `$.token`.
 4. Rode de novo o sampler de login na GUI com **View Results Tree** só durante a depuração.
+5. Confira Cookie Manager, Header Manager e a diferença entre token e caixa de senha do servidor em [sessao_login.md](sessao_login.md).
 
 ## HTTP 404 ou 418 no Restful Booker
 
@@ -89,6 +90,18 @@ Problemas comuns ao usar este template. Voltar ao [índice da documentação](RE
 1. Smoke usa loops finitos. Os outros exemplos usam scheduler e duração.
 2. Para encerrar, rode `C:\jmeter\bin\shutdown.cmd` ou `stoptest.cmd`.
 3. Confira se `-Jduration=...` foi passado corretamente.
+
+## Login pede captcha, MFA ou volta ao formulário
+
+**Sintoma:** o `POST` de login responde, mas a área logada não abre. A página pode pedir captcha, código ou mostrar de novo usuário e senha.
+
+**O que fazer:**
+
+1. Confirme cookie, token e campo oculto em [sessao_login.md](sessao_login.md).
+2. Captcha e MFA não são resolvidos pelo JMeter. Combine com a equipe o ambiente de teste.
+3. Não reutilize valor de captcha gravado no navegador.
+4. Valide um texto de sessão aberta, não só HTTP 200.
+5. Se aparecer `429`, reduza a taxa de login e confira bloqueio de conta.
 
 ## Login do JPetStore volta para a tela de senha
 

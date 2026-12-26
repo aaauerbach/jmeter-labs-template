@@ -68,6 +68,8 @@ No Regular Expression Extractor, preencha **Template** com `$1$`. Se o template 
 
 Se a próxima requisição falhar com 401 ou 404, a extração provavelmente não encontrou o valor.
 
+Cookie, cabeçalho e token depois do login estão em [sessao_login.md](sessao_login.md).
+
 ## 3. Assertions
 
 Os exemplos validam o código HTTP 200 com **Response Assertion**:
