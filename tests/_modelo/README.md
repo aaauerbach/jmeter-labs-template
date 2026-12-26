@@ -10,4 +10,4 @@
 
 O passo a passo esta em [docs/montar_plano_na_gui.md](../../docs/montar_plano_na_gui.md).
 
-Para iniciar um repositório novo só com a arquitetura de pastas, use a branch `esqueleto`.
+Para iniciar um repositório novo só com as pastas necessárias, use a branch `projeto-base`.

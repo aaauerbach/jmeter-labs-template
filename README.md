@@ -10,17 +10,17 @@ O material cobre o caminho do primeiro smoke até o cenário completo de equipe:
 2. Confira os [pré-requisitos](docs/pre_requisitos.md).
 3. Faça as [atividades práticas](atividades/README.md) na ordem.
 4. Quando for criar um teste novo, copie `tests/_modelo/plano_base.jmx`.
-5. Para começar um projeto novo só com a arquitetura de pastas, use a branch `esqueleto`.
+5. Para começar um projeto novo, use a branch `projeto-base`.
 
-## Branch `esqueleto`
+## Branch `projeto-base`
 
-A branch `esqueleto` contém só a estrutura de pastas para projetos futuros: `config/`, `data/`, `docs/`, `examples/`, `tests/`, `fragments/`, `scripts/`, `results/` e `reports/`.
+A branch `projeto-base` é o ponto de partida de um repositório novo. Ela contém só as pastas necessárias para o trabalho da equipe: `config/`, `data/`, `docs/`, `tests/`, `fragments/`, `scripts/`, `results/` e `reports/`.
 
-O material didático desta `main` permanece como referência. O ponto de partida limpo para um repositório novo é:
+As pastas `atividades/` e `examples/` ficam nesta `main`, porque servem para estudo.
 
 ```cmd
 git fetch origin
-git checkout esqueleto
+git checkout projeto-base
 ```
 
 Depois copie essas pastas para o repositório da equipe, ou crie o projeto a partir dessa branch.

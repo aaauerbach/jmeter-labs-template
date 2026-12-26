@@ -99,7 +99,7 @@ O header `Accept: application/json` é obrigatório.
 ## Como transformar isso no sistema da equipe
 
 1. Preencha o plano de teste.
-2. Copie `tests/_modelo/plano_base.jmx`. Se o repositório do projeto ainda não existir, comece pela branch `esqueleto`.
+2. Copie `tests/_modelo/plano_base.jmx`. Se o repositório do projeto ainda não existir, comece pela branch `projeto-base`.
 3. Grave ou escreva a jornada.
 4. Troque o host com `-Jhost=seu-ambiente`.
 5. Rode smoke com 1 usuário.

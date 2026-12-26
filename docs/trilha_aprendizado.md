@@ -15,7 +15,7 @@ Os sites de `examples/` e `tests/` são públicos e compartilhados. Mantenha a c
 
 Depois de cada nível, aplique as atividades em [atividades/README.md](../atividades/README.md). A leitura ensina o método. A atividade mostra se ele foi incorporado.
 
-Quando a equipe for abrir um projeto novo, use a branch `esqueleto`. Ela contém só a arquitetura de pastas. O método e as aulas continuam nesta `main`.
+Quando a equipe for abrir um projeto novo, use a branch `projeto-base`. Ela contém só as pastas necessárias para o trabalho. O método e as aulas continuam nesta `main`.
 
 ## Nível 1 — Iniciante
 
