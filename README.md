@@ -1,6 +1,6 @@
-# Esqueleto de arquitetura JMeter
+# Projeto base de testes de performance com JMeter
 
-Esta branch contém só a estrutura de pastas para um projeto novo de testes de performance.
+Esta branch é o ponto de partida de um projeto novo. Ela contém só as pastas e os arquivos necessários para montar, executar e versionar testes de performance.
 
 O material didático completo fica na branch `main`: exemplos, cenários, documentação e atividades.
 
@@ -8,7 +8,7 @@ O material didático completo fica na branch `main`: exemplos, cenários, docume
 
 ```cmd
 git fetch origin
-git checkout esqueleto
+git checkout projeto-base
 ```
 
 Depois crie o repositório do projeto a partir desta branch, ou copie estas pastas para o repositório da equipe.
@@ -19,12 +19,9 @@ Depois crie o repositório do projeto a partir desta branch, ou copie estas past
 .
   README.md
   .gitignore
-  atividades/           pasta opcional para exercicios do projeto
   config/               propriedades do projeto
   data/                 massa CSV
-  docs/                 documentacao do projeto
-  examples/             espaco opcional para planos de referencia
-    smoke/ load/ stress/ spike/ soak/ breakpoint/ gravacao/
+  docs/                 plano de teste, relatorio e decisoes
   tests/                planos do sistema sob teste
     _modelo/            ponto de partida
     smoke/ load/ stress/ spike/ soak/ breakpoint/
@@ -33,6 +30,23 @@ Depois crie o repositório do projeto a partir desta branch, ou copie estas past
   results/              JTL e logs locais
   reports/              dashboards HTML locais
 ```
+
+## Pastas
+
+| Pasta | Função |
+| --- | --- |
+| `tests/` | Planos `.jmx` do sistema sob teste, separados por estratégia. |
+| `tests/_modelo/` | `plano_base.jmx` para copiar. |
+| `data/` | CSVs de massa. Os planos leem `../../data/arquivo.csv`. |
+| `config/` | Propriedades padrão, como host, threads e duração. |
+| `fragments/` | Login, cabeçalhos e assertions reutilizáveis. |
+| `docs/` | Plano de teste, relatório e decisões da equipe. |
+| `scripts/` | `executar.cmd` para o dia a dia. |
+| `results/` | `.jtl` e logs locais. O Git ignora o conteúdo, menos o `.gitkeep`. |
+| `reports/` | Dashboards HTML locais. |
+| `.gitignore` | Impede versionar resultado, log, HTML e certificado. |
+
+As pastas `examples/` e `atividades/` ficam só na `main`. Elas servem para estudo, não para o projeto da equipe.
 
 ## Primeiro teste
 
