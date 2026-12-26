@@ -1,0 +1,4 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1798291617386,2,Debug testador 1,200,OK,Grupo de Usuários 1 1-1,text,true,,313,0,1,1,null,0,0,0
+1798291617869,0,Debug testador 1,200,OK,Grupo de Usuários 1 1-2,text,true,,314,0,1,1,null,0,0,0
+1798291617871,0,Debug testador 2,200,OK,Grupo de Usuários 2 2-1,text,true,,316,0,1,1,null,0,0,0
