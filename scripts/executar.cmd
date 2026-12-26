@@ -3,8 +3,8 @@ setlocal EnableExtensions
 
 if "%~2"=="" (
   echo Uso: scripts\executar.cmd ^<pasta-do-plano^> ^<arquivo.jmx^> [propriedades extras]
-  echo Exemplo: scripts\executar.cmd tests\smoke smoke_blazedemo_compra.jmx
-  echo Exemplo: scripts\executar.cmd examples\load load_jpetstore.jmx -Jthreads=2 -Jduration=40
+  echo Exemplo: scripts\executar.cmd tests\smoke seu_plano.jmx
+  echo Exemplo: scripts\executar.cmd tests\load seu_plano.jmx -Jthreads=2 -Jduration=40
   exit /b 1
 )
 
