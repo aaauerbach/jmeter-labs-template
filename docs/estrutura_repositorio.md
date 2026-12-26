@@ -55,6 +55,17 @@ As duas árvores usam os mesmos nomes de estratégia:
 
 Estude o exemplo. Depois abra o cenário completo. Quando for testar um sistema da equipe, copie `tests/_modelo/plano_base.jmx`.
 
+## Branch `esqueleto` para projeto novo
+
+Esta `main` guarda o material didático completo. A branch `esqueleto` guarda só a arquitetura de pastas, para iniciar um repositório novo sem as aulas, os exemplos e os cenários de estudo.
+
+```cmd
+git fetch origin
+git checkout esqueleto
+```
+
+Use essa branch quando a equipe for montar o próprio projeto de performance. O mapa de pastas é o mesmo: `config/`, `data/`, `docs/`, `examples/`, `tests/`, `fragments/`, `scripts/`, `results/` e `reports/`.
+
 ## Como criar um teste novo
 
 1. Preencha [modelo_plano_de_teste.md](modelo_plano_de_teste.md).

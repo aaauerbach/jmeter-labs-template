@@ -50,6 +50,7 @@
 | Rodar um exemplo agora | [como_rodar_exemplos.md](como_rodar_exemplos.md) |
 | Rodar uma jornada completa | [como_rodar_testes.md](como_rodar_testes.md) |
 | Montar um teste novo | [montar_plano_na_gui.md](montar_plano_na_gui.md) e `tests/_modelo/plano_base.jmx` |
+| Começar um projeto novo | Branch `esqueleto`, só com a arquitetura de pastas |
 | Calcular usuários e duração | [dimensionar_carga.md](dimensionar_carga.md) |
 | Ler o dashboard | [analisar_resultados.md](analisar_resultados.md) |
 | Resolver um erro de execução | [troubleshooting.md](troubleshooting.md) |
