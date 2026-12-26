@@ -1,0 +1,23 @@
+# Resultados e logs de execucao do JMeter
+*.jtl
+*.log
+jmeter.log
+resultado.jtl
+resultado.csv
+
+# Relatorios HTML gerados automaticamente
+relatorio-html/
+**/relatorio-html/
+reports/**
+!reports/.gitkeep
+results/**
+!results/.gitkeep
+
+# Certificados temporarios de gravacao
+ApacheJMeterTemporaryRootCA.crt
+*.crt
+
+# Arquivos temporarios do sistema
+Thumbs.db
+Desktop.ini
+.DS_Store

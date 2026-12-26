@@ -1,0 +1,76 @@
+# jmeter-labs-template
+
+Template didático para montar, executar e reutilizar testes de performance com **Apache JMeter**.
+
+O material cobre o caminho do primeiro smoke até o cenário completo de equipe: plano de teste, GUI, CSV, correlação, assertions, CLI, leitura de p95 e atividades para aplicar o método.
+
+## Por onde começar
+
+1. Leia [docs/trilha_aprendizado.md](docs/trilha_aprendizado.md).
+2. Confira os [pré-requisitos](docs/pre_requisitos.md).
+3. Faça as [atividades práticas](atividades/README.md) na ordem.
+4. Quando for criar um teste novo, copie `tests/_modelo/plano_base.jmx`.
+
+## Estrutura
+
+```
+jmeter-labs-template/
+  README.md
+  .gitignore
+  atividades/           exercicios para aplicar o metodo
+  config/               propriedades padrao
+  data/                 massa CSV
+  docs/                 guias do basico ao avancado
+  examples/             aulas curtas por estrategia
+    smoke/ load/ stress/ spike/ soak/ breakpoint/ gravacao/
+  tests/                cenarios completos e pasta de projeto
+    _modelo/
+    smoke/ load/ stress/ spike/ soak/ breakpoint/
+  fragments/            trechos reutilizaveis
+  scripts/              execucao e manutencao
+  results/              JTL e logs locais
+  reports/              dashboards HTML locais
+```
+
+Detalhes em [docs/estrutura_repositorio.md](docs/estrutura_repositorio.md).
+
+## Execução rápida
+
+Na raiz do repositório:
+
+```cmd
+scripts\executar.cmd examples\smoke smoke_blazedemo.jmx
+scripts\executar.cmd tests\smoke smoke_blazedemo_compra.jmx
+```
+
+Ou, a partir da pasta do plano:
+
+```cmd
+cd examples\smoke
+"C:\jmeter\bin\jmeter.bat" -n -t smoke_blazedemo.jmx -l resultado.jtl -j jmeter.log -e -o relatorio-html
+```
+
+Os sites usados são ambientes públicos de estudo. Mantenha a carga baixa. Veja [docs/uso_etico_sites_compartilhados.md](docs/uso_etico_sites_compartilhados.md).
+
+## Documentação
+
+| Guia | Conteúdo |
+| --- | --- |
+| [docs/README.md](docs/README.md) | Índice e ordem de estudo |
+| [docs/trilha_aprendizado.md](docs/trilha_aprendizado.md) | Trilha do iniciante ao avançado |
+| [atividades/README.md](atividades/README.md) | Exercícios para aplicar o que foi estudado |
+| [docs/pre_requisitos.md](docs/pre_requisitos.md) | Java, JMeter e pasta `C:\jmeter` |
+| [docs/montar_plano_na_gui.md](docs/montar_plano_na_gui.md) | Construção do plano na interface |
+| [docs/dimensionar_carga.md](docs/dimensionar_carga.md) | Threads, ramp-up, think time e duração |
+| [docs/cenario_completo.md](docs/cenario_completo.md) | Jornadas ponta a ponta em `tests/` |
+| [docs/analisar_resultados.md](docs/analisar_resultados.md) | p95, p99, erro e dashboard |
+| [docs/como_rodar_exemplos.md](docs/como_rodar_exemplos.md) | Aulas curtas em `examples/` |
+| [docs/como_rodar_testes.md](docs/como_rodar_testes.md) | Cenários completos em `tests/` |
+
+A lista completa está em [docs/README.md](docs/README.md).
+
+## O que versionar
+
+Versione planos `.jmx`, CSVs de massa, docs, atividades, config e scripts.
+
+O `.gitignore` ignora `*.jtl`, `*.log`, relatórios HTML e certificados temporários de gravação.

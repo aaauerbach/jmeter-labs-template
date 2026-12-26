@@ -2,15 +2,17 @@
 
 Passo a passo para gravar fluxos de navegação no **Apache JMeter** usando o **HTTP(S) Test Script Recorder** (Servidor HTTP Proxy), certificado local e **Controlador de Gravação**.
 
+Voltar ao [índice da documentação](README.md).
+
 > **Nota sobre certificados no Windows:** na importação do certificado raiz gerado pelo JMeter (`ApacheJMeterTemporaryRootCA.crt`), o caminho mais comum para o navegador confiar em conexões HTTPS sem aviso é **Autoridades de Certificação Raiz Confiáveis** (*Trusted Root Certification Authorities*). Se o seu cenário de laboratório exigir colocar em **Pessoal** (*Personal*), mantenha a observação da equipe/ambiente e **remova o certificado após a gravação**.
 
 ---
 
 ## Pré-requisitos
 
-- Apache JMeter instalado.
+- Apache JMeter instalado. Veja [pre_requisitos.md](pre_requisitos.md).
 - Google Chrome no Windows.
-- Permissão para ajustar configurações de proxy/LAN e certificados locais (apenas em ambiente de teste/estudo).
+- Permissão para ajustar configurações de proxy/LAN e certificados locais, apenas em ambiente de teste/estudo.
 
 ---
 
@@ -30,7 +32,7 @@ Passo a passo para gravar fluxos de navegação no **Apache JMeter** usando o **
 ## 2. Iniciar o Proxy e gerar o certificado
 
 1. No **Servidor HTTP Proxy**, clique em **Iniciar** (*Start* / botão de play do gravador).
-2. O JMeter criará o certificado temporário em `<pasta-do-jmeter>/bin/` (por exemplo, `ApacheJMeterTemporaryRootCA.crt`).
+2. O JMeter criará o certificado temporário em `<pasta-do-jmeter>/bin/` (por exemplo, `C:\jmeter\bin\ApacheJMeterTemporaryRootCA.crt`).
 
 ---
 
@@ -64,12 +66,28 @@ Passo a passo para gravar fluxos de navegação no **Apache JMeter** usando o **
 2. Verifique as requisições aparecendo dentro do **Controlador de Gravação**.
 3. Ao terminar, clique em **Parar** (*Stop*) no **Servidor HTTP Proxy**.
 4. **Desfaça as alterações de ambiente (obrigatório):**
-   - Desmarque o proxy em **Opções da Internet → Conexões → Configurações de LAN** (para não quebrar a navegação normal).
+   - Desmarque o proxy em **Opções da Internet → Conexões → Configurações de LAN**, para o navegador voltar a abrir sites normalmente.
    - Remova o certificado temporário do JMeter após concluir os estudos.
+
+Se o proxy ficar ligado ou o certificado falhar, siga [troubleshooting.md](troubleshooting.md).
+
+---
+
+## 6. Depois de gravar
+
+A gravação ainda não é um teste de carga. Antes de executar:
+
+1. Apague chamadas de analytics, ads, fontes e arquivos estáticos que não fazem parte do cenário.
+2. Troque valores dinâmicos, como token, cookie e id, por variáveis. O método está em [massa_csv_correlacao_assertions.md](massa_csv_correlacao_assertions.md).
+3. Adicione **HTTP Request Defaults**, **Cookie Manager**, **Cache Manager** e *timers*.
+4. Inclua assertions de código HTTP e, se houver SLA, de duração.
+5. Desative **View Results Tree** antes da carga.
+6. Salve o plano em `tests/<estrategia>/` com nome sem espaço e sem acento.
+7. Rode primeiro um smoke com 1 usuário. Depois aumente a carga só no ambiente autorizado.
 
 ---
 
 ## Dicas rápidas de manutenção
 
 - **Correlação e limpeza:** revise as amostras gravadas para remover chamadas de analytics/ads, parametrizar tokens/cookies dinâmicos e adicionar *Timers* antes de rodar carga.
-- **Repositório:** não versione certificados gerados nem arquivos `.jtl`/`.log` de gravação.
+- **Repositório:** não versione certificados gerados nem arquivos `.jtl`/`.log` de gravação. O `.gitignore` da raiz já cobre esses arquivos.
