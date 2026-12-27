@@ -2,11 +2,15 @@
 
 Uma página web não é só o HTML. O navegador também baixa CSS, JavaScript, imagens, fontes e ícones. No JMeter, esses arquivos se chamam recursos embutidos (*embedded resources*).
 
-Este guia mostra quando baixá-los, como configurar o sampler da home e como impedir que a gravação encha o plano com arquivos estáticos e chamadas de terceiros.
+Este capítulo mostra quando baixá-los, como configurar o sampler da home e como impedir que a gravação encha o plano com arquivos estáticos e chamadas de terceiros.
+
+## Objetivos
+
+Ao final deste capítulo, você será capaz de decidir se o teste baixa recurso estático, configurar a home com download paralelo e cache, e filtrar a gravação para o plano não duplicar esses arquivos.
 
 Voltar ao [índice](README.md).
 
-Os exemplos de `examples/` e `tests/` medem a jornada de negócio: HTML e API. Eles não baixam CSS nem imagem. Use este guia quando o objetivo for parecer um navegador, ou quando a gravação trouxer arquivo demais.
+Os exemplos de `examples/` e `tests/` medem a jornada de negócio: HTML e API. Eles não baixam CSS nem imagem. Use este capítulo quando o objetivo for parecer um navegador, ou quando a gravação trouxer arquivo demais.
 
 ## 1. Decidir se o teste baixa recurso estático
 
@@ -24,9 +28,9 @@ Pegue o sampler que abre a página, por exemplo `GET /` ou `GET /index.html`.
 
 1. Abra o sampler.
 2. Vá na aba **Advanced** (*Avançado*).
-3. Marque **Retrieve All Embedded Resources from HTML Files**.
-4. Marque **Use concurrent pool**. Esse é o download paralelo.
-5. Em **Size**, use `6`. Esse número aproxima o limite clássico de conexões paralelas do navegador para o mesmo host.
+3. No quadro **Embedded Resources from HTML Files**, marque **Retrieve All Embedded Resources**. No JMeter em português: **Recuperar todos recursos embutidos a partir de arquivos HTML**.
+4. Marque **Parallel downloads**. Esse é o download paralelo. O rótulo aparece em inglês mesmo no JMeter em português.
+5. No campo **Number**, ao lado, use `6`. Esse valor aproxima o limite clássico de conexões paralelas do navegador para o mesmo host.
 6. Em **URLs must match**, limite o download ao sistema sob teste. Exemplo para o BlazeDemo:
 
 ```text
@@ -98,7 +102,7 @@ No **HTTP(S) Test Script Recorder**, o campo **Grouping** pode ficar em **Store 
 
 Nesse modo, o JMeter guarda o primeiro pedido de cada clique, liga **Follow Redirects** e liga **Retrieve All Embedded Resources**. A reprodução passa a buscar CSS e imagem em paralelo, como o navegador.
 
-Depois da gravação, revise o sampler da página e aplique o **Size** `6` e o filtro de domínio da seção 2.
+Depois da gravação, revise o sampler da página e aplique **Parallel downloads** `6` e o filtro de domínio da seção 2.
 
 ## 6. O que limpar depois de gravar
 
@@ -133,3 +137,15 @@ Se a home voltar sozinha, sem CSS nem imagem, veja [troubleshooting.md](troubles
 - [ ] Gravação com **Add suggested Excludes** e exclusão de terceiros
 - [ ] Nenhum arquivo estático gravado e baixado de novo na reprodução
 - [ ] Smoke com 1 usuário antes da carga
+
+## Síntese
+
+- Jornada de negócio mede HTML e API. Carregamento de página baixa recurso embutido.
+- Download paralelo `6` aproxima o navegador.
+- Cache evita baixar de novo o que o usuário já teria.
+- Não grave cada CSS e, ao mesmo tempo, peça recurso embutido.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — HTTP Request, Embedded Resources*. [https://jmeter.apache.org/usermanual/component_reference.html#HTTP_Request](https://jmeter.apache.org/usermanual/component_reference.html#HTTP_Request)
+- Apache Software Foundation. *Apache JMeter User's Manual — HTTP Cache Manager*. [https://jmeter.apache.org/usermanual/component_reference.html#HTTP_Cache_Manager](https://jmeter.apache.org/usermanual/component_reference.html#HTTP_Cache_Manager)

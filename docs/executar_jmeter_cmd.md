@@ -2,6 +2,10 @@
 
 Guia de referência para rodar planos de teste do **Apache JMeter** em modo não-gráfico (CLI) pelo Prompt de Comando (**CMD**) do Windows, incluindo flags oficiais, comandos mais usados no dia a dia e utilitários auxiliares da pasta `bin/`.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de executar um plano em CLI, gerar o dashboard HTML, trocar a carga com `-J` e encerrar um teste que não para.
+
 Voltar ao [índice da documentação](README.md).
 
 ## Pré-requisito de diretório
@@ -107,10 +111,14 @@ Os comandos de cada exemplo estão em [como_rodar_exemplos.md](como_rodar_exempl
 - **`.gitignore`:** o arquivo na raiz já ignora `*.jtl`, logs de execução e pastas de relatório HTML geradas automaticamente.
 - **Carga em sites de estudo:** mantenha os valores padrão dos exemplos. Veja [uso_etico_sites_compartilhados.md](uso_etico_sites_compartilhados.md).
 
-## Fontes de referência
+## Síntese
 
-- [Apache JMeter User's Manual](https://jmeter.apache.org/usermanual/index.html)
-- [Apache JMeter Getting Started](https://jmeter.apache.org/usermanual/get-started.html)
-- [Apache JMeter — CLI mode](https://jmeter.apache.org/usermanual/get-started.html#non_gui)
-- [LoadFocus — Run JMeter in Non-GUI Mode](https://loadfocus.com/blog/2016/05/how-to-start-apache-jmeter-in-non-graphical-non-gui-mode)
-- [PerfMatrix — JMeter Test Execution in Non-GUI mode](https://perfmatrix.com/jmeter-non-gui-mode/)
+- Carga oficial roda com `-n`.
+- `-l` grava o `.jtl`. `-e -o` gera o dashboard. A pasta de saída precisa estar vazia.
+- `-Jnome=valor` troca propriedade sem editar o `.jmx`.
+- `shutdown.cmd` encerra com calma. `stoptest.cmd` interrompe na hora.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual*. [https://jmeter.apache.org/usermanual/](https://jmeter.apache.org/usermanual/)
+- Apache Software Foundation. *Getting Started — Non-GUI Mode*. [https://jmeter.apache.org/usermanual/get-started.html](https://jmeter.apache.org/usermanual/get-started.html)

@@ -1,6 +1,6 @@
 # Atividades práticas
 
-Esta pasta é o caderno de exercícios do template. Os guias em `docs/` ensinam o método. Os planos em `examples/` e `tests/` mostram a referência. Aqui você aplica.
+Este apêndice é o caderno de exercícios do livro. No repositório, os mesmos arquivos ficam em `atividades/`. Os guias em `docs/` ensinam o método. Os planos em `examples/` e `tests/` mostram a referência. Aqui você aplica.
 
 Voltar ao [README do repositório](../README.md).
 

@@ -2,6 +2,10 @@
 
 Os planos em `tests/` são jornadas ponta a ponta nos mesmos tipos de site de estudo. A carga padrão continua baixa.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de rodar cada cenário completo pelo script do repositório ou pelo comando manual, e de saber o que conferir depois da execução.
+
 Voltar ao [índice](README.md).
 
 ## Comando recomendado
@@ -12,7 +16,7 @@ Na raiz do repositório:
 scripts\executar.cmd tests\smoke smoke_blazedemo_compra.jmx
 ```
 
-O script entra na pasta do plano, grava o `.jtl` em `results/` e gera o HTML em `reports/`. O arquivo `config/laboratorio.properties` fica comentado de proposito, para cada plano usar a propria carga padrao.
+O script entra na pasta do plano, grava o `.jtl` em `results/` e gera o HTML em `reports/`. O arquivo `config/laboratorio.properties` fica comentado de propósito, para cada plano usar a própria carga padrão.
 
 ## Comando manual
 
@@ -93,3 +97,17 @@ cd examples\gravacao
 2. Leia o dashboard com [analisar_resultados.md](analisar_resultados.md).
 3. Se a jornada falhar, vá para [troubleshooting.md](troubleshooting.md).
 4. Para criar o próximo plano, siga [montar_plano_na_gui.md](montar_plano_na_gui.md).
+
+## O que o script faz
+
+`scripts\executar.cmd` entra na pasta do plano, carrega `config\laboratorio.properties`, grava o `.jtl` e o log em `results/` e gera o dashboard em `reports/`. As chaves do arquivo de propriedades vêm comentadas, para cada plano usar o próprio `${__P(...)}`.
+
+## Síntese
+
+- O comando recomendado parte da raiz: `scripts\executar.cmd tests\smoke smoke_blazedemo_compra.jmx`.
+- O comando manual exige `cd` na pasta do plano.
+- `tests/_modelo/plano_base.jmx` aponta para `example.com`. Troque o host antes de rodar.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Getting Started, Non-GUI Mode*. [https://jmeter.apache.org/usermanual/get-started.html](https://jmeter.apache.org/usermanual/get-started.html)

@@ -13,6 +13,10 @@ reports/**
 results/**
 !results/.gitkeep
 
+# Dependencias e arquivos temporarios do gerador do livro
+scripts/livro/node_modules/
+scripts/livro/.build/
+
 # Certificados temporarios de gravacao
 ApacheJMeterTemporaryRootCA.crt
 *.crt

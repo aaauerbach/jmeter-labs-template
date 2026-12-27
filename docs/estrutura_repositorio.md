@@ -1,6 +1,10 @@
 # Estrutura do repositório
 
-O template separa aula curta, cenário completo, massa, método e artefatos de execução.
+O template separa aula curta, cenário completo, massa, método e artefatos de execução. Cada pasta existe para uma etapa do trabalho: estudar, montar, executar ou guardar evidência.
+
+## Objetivos
+
+Ao final deste capítulo, você será capaz de localizar o plano, a massa, o script de execução e o resultado de um teste, e de dizer o que entra no Git.
 
 ```
 jmeter-labs-template/
@@ -27,6 +31,7 @@ jmeter-labs-template/
 | Pasta | Função |
 | --- | --- |
 | `docs/` | Guias didáticos. Comece por [trilha_aprendizado.md](trilha_aprendizado.md). |
+| `docs/livro/` | Os mesmos guias reunidos em um livro PDF para imprimir. Veja [livro/README.md](livro/README.md). |
 | `atividades/` | Exercícios para aplicar o método. Entregas ficam em `atividades/entregas/`. |
 | `data/` | CSVs de massa. Os planos leem `../../data/arquivo.csv`. |
 | `config/` | Propriedades padrão, como threads e duração. |
@@ -35,7 +40,7 @@ jmeter-labs-template/
 | `tests/` | Cenários completos de referência e pasta dos próximos projetos. |
 | `tests/_modelo/` | Esqueleto `plano_base.jmx` para copiar. |
 | `fragments/` | Espaço para login e trechos reutilizáveis. |
-| `scripts/` | `executar.cmd` para o dia a dia e geradores de manutenção. |
+| `scripts/` | `executar.cmd` para o dia a dia, `gerar_livro.cmd` e geradores de manutenção. |
 | `results/` | `.jtl` e logs locais. O Git ignora o conteúdo, menos o `.gitkeep`. |
 | `reports/` | Dashboards HTML locais. |
 | `.gitignore` | Impede versionar resultado, log, HTML e certificado. |
@@ -46,12 +51,14 @@ As duas árvores usam os mesmos nomes de estratégia:
 
 | Pasta | Estratégia | Aula curta | Cenário completo |
 | --- | --- | --- | --- |
-| `smoke/` | Validar script e ambiente | `examples/smoke/smoke_blazedemo.jmx` | `tests/smoke/smoke_blazedemo_compra.jmx` |
-| `load/` | Carga média sustentada | `examples/load/load_jpetstore.jmx` | `tests/load/load_jpetstore_jornada.jmx` |
-| `stress/` | Carga acima do uso normal | `examples/stress/stress_demoblaze.jmx` | `tests/stress/stress_demoblaze_carrinho.jmx` |
-| `spike/` | Pico curto de usuários | `examples/spike/spike_quickpizza.jmx` | `tests/spike/spike_quickpizza_pedido.jmx` |
-| `soak/` | Execução contínua | `examples/soak/soak_gatling_ecomm.jmx` | `tests/soak/soak_gatling_jornada.jmx` |
-| `breakpoint/` | Subida em degraus | `examples/breakpoint/breakpoint_restful_booker.jmx` | `tests/breakpoint/breakpoint_restful_booker_jornada.jmx` |
+| `smoke/` | Validar script e ambiente | `smoke_blazedemo.jmx` | `smoke_blazedemo_compra.jmx` |
+| `load/` | Carga média sustentada | `load_jpetstore.jmx` | `load_jpetstore_jornada.jmx` |
+| `stress/` | Carga acima do uso normal | `stress_demoblaze.jmx` | `stress_demoblaze_carrinho.jmx` |
+| `spike/` | Pico curto de usuários | `spike_quickpizza.jmx` | `spike_quickpizza_pedido.jmx` |
+| `soak/` | Execução contínua | `soak_gatling_ecomm.jmx` | `soak_gatling_jornada.jmx` |
+| `breakpoint/` | Subida em degraus | `breakpoint_restful_booker.jmx` | `breakpoint_restful_booker_jornada.jmx` |
+
+A aula curta fica em `examples/<pasta>/`. O cenário completo fica em `tests/<pasta>/`.
 
 Estude o exemplo. Depois abra o cenário completo. Quando for testar um sistema da equipe, copie `tests/_modelo/plano_base.jmx`.
 
@@ -83,3 +90,14 @@ Agentes de IA leem [AGENTS.md](../AGENTS.md). Quando o pedido for um repositóri
 ## Resultados
 
 `scripts\executar.cmd` grava em `results/` e `reports/`. Se você rodar na pasta do cenário, `.jtl`, `.log` e `relatorio-html/` também ficam de fora do Git.
+
+## Síntese
+
+- `examples/` ensina a peça. `tests/` junta a jornada.
+- CSV fica em `data/`. O plano lê `../../data/arquivo.csv`.
+- Resultado local não entra no Git.
+- Projeto novo parte da branch `projeto-base`.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Getting Started*. [https://jmeter.apache.org/usermanual/get-started.html](https://jmeter.apache.org/usermanual/get-started.html)

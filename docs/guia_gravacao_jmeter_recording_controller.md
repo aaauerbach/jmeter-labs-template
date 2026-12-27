@@ -2,6 +2,10 @@
 
 Passo a passo para gravar fluxos de navegação no **Apache JMeter** usando o **HTTP(S) Test Script Recorder** (Servidor HTTP Proxy), certificado local e **Controlador de Gravação**.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de gravar uma jornada pelo proxy do JMeter, importar o certificado só durante o estudo, limpar a gravação e devolver o Windows ao estado anterior.
+
 Voltar ao [índice da documentação](README.md).
 
 > **Nota sobre certificados no Windows:** na importação do certificado raiz gerado pelo JMeter (`ApacheJMeterTemporaryRootCA.crt`), o caminho mais comum para o navegador confiar em conexões HTTPS sem aviso é **Autoridades de Certificação Raiz Confiáveis** (*Trusted Root Certification Authorities*). Se o seu cenário de laboratório exigir colocar em **Pessoal** (*Personal*), mantenha a observação da equipe/ambiente e **remova o certificado após a gravação**.
@@ -57,9 +61,7 @@ Voltar ao [índice da documentação](README.md).
 1. Abra o **Google Chrome** e vá em **Configurações → Privacidade e segurança → Segurança**.
 2. Clique em **Gerenciar certificados** → **Gerenciar certificados importados do Windows**.
 3. Clique em **Importar...** e localize o certificado em `<pasta-do-jmeter>/bin/`.
-4. Avance até a escolha do repositório:
-   - **Padrão recomendado para HTTPS sem bloqueio:** *Autoridades de Certificação Raiz Confiáveis*.
-   - **Conforme seu fluxo atual:** *Colocar todos os certificados no repositório a seguir* → **Pessoal**.
+4. Avance até a escolha do repositório e selecione **Autoridades de Certificação Raiz Confiáveis**. Esse é o caminho deste laboratório para o Chrome aceitar o HTTPS da gravação.
 5. Avance e clique em **Concluir** (confirme o aviso de segurança do Windows, se exibido).
 
 ---
@@ -98,3 +100,21 @@ A gravação ainda não é um teste de carga. Antes de executar:
 - **Recursos estáticos:** grave o clique da página. Na reprodução, o sampler da home pode baixar CSS, JS e imagem em paralelo. Detalhes em [recursos_estaticos.md](recursos_estaticos.md).
 - **Correlação e limpeza:** revise as amostras gravadas para remover chamadas de analytics/ads, parametrizar tokens/cookies dinâmicos e adicionar *Timers* antes de rodar carga.
 - **Repositório:** não versione certificados gerados nem arquivos `.jtl`/`.log` de gravação. O `.gitignore` da raiz já cobre esses arquivos.
+
+## Por que o proxy existe
+
+O navegador fala HTTPS direto com o site. O JMeter não vê esse tráfego. O gravador se coloca no meio: o Chrome envia o pedido ao `localhost:8888`, o JMeter registra a chamada e a encaminha ao site. Por isso o proxy do Windows precisa apontar para o JMeter, e o certificado temporário precisa ser confiável. Sem o certificado, o Chrome bloqueia o HTTPS.
+
+> **Atenção.** Proxy e certificado são temporários. Se ficarem ligados, o navegador para de abrir sites ou passa a confiar num certificado de laboratório.
+
+## Síntese
+
+- Gravação captura o tráfego. Ainda não é teste de carga.
+- Filtro antes de navegar evita CSS, imagem e analytics no plano.
+- Token, cookie e id gravados precisam virar variável.
+- Ao terminar, desligue o proxy e remova o certificado.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — HTTP(S) Test Script Recorder*. [https://jmeter.apache.org/usermanual/component_reference.html#HTTP(S)_Test_Script_Recorder](https://jmeter.apache.org/usermanual/component_reference.html#HTTP(S)_Test_Script_Recorder)
+- Apache Software Foundation. *Apache JMeter User's Manual — Recording Tests*. [https://jmeter.apache.org/usermanual/jmeter_proxy_step_by_step.html](https://jmeter.apache.org/usermanual/jmeter_proxy_step_by_step.html)

@@ -1,6 +1,10 @@
 # CSV, correlação, assertions e leitura de resultados
 
-Este guia mostra como os exemplos usam massa de dados, extraem valores da resposta e validam o resultado.
+Este capítulo mostra como os exemplos usam massa de dados, extraem valores da resposta e validam o resultado.
+
+## Objetivos
+
+Ao final deste capítulo, você será capaz de ler um CSV no JMeter, correlacionar um valor da resposta e validar código e corpo, e de ler as colunas principais do `.jtl`.
 
 Voltar ao [índice da documentação](README.md).
 
@@ -41,7 +45,17 @@ Use massa fictícia. Não grave senha real em CSV versionado.
 
 ## 2. Correlação
 
-Correlação é capturar um valor da resposta e reutilizar na próxima requisição.
+Correlação é capturar um valor da resposta e reutilizar na próxima requisição. O valor muda a cada execução: token, id, campo oculto, número de voo. Gravá-lo fixo no plano faz a segunda execução falhar.
+
+Há três extratores de uso comum:
+
+| Extrator | Quando usar | Exemplo |
+| --- | --- | --- |
+| JSON Extractor | A resposta é JSON | `$.token` |
+| Regular Expression Extractor | HTML ou texto com padrão estável | `value="(.+?)" name="flight"` |
+| Boundary Extractor ou CSS Selector Extractor | Campo de formulário HTML | `input[name=_csrf]` |
+
+O valor padrão, como `token_NAO_ENCONTRADO`, precisa ser fácil de achar no `.jtl`. Sem ele, a falha aparece só como 401 ou 404 na chamada seguinte.
 
 Exemplos neste repositório:
 
@@ -118,3 +132,15 @@ Abra `examples/smoke/smoke_blazedemo.jmx` na GUI e localize:
 3. **Assercao codigo 200** dentro de cada sampler
 
 Depois abra `examples/spike/spike_quickpizza.jmx` e localize o **JSON Extractor** do login e o Header `Authorization`.
+
+## Síntese
+
+- CSV fica em `data/` e o plano lê `../../data/arquivo.csv`.
+- Correlação extrai o valor da resposta atual. Valor gravado no navegador envelhece.
+- HTTP 200 sem assertion de corpo não prova sucesso.
+- No `.jtl`, `success=false` pede a leitura de `responseCode` e `failureMessage`.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Component Reference: CSV Data Set Config, JSON Extractor, Regular Expression Extractor, Response Assertion*. [https://jmeter.apache.org/usermanual/component_reference.html](https://jmeter.apache.org/usermanual/component_reference.html)
+- Apache Software Foundation. *Apache JMeter User's Manual — Regular Expressions*. [https://jmeter.apache.org/usermanual/regular_expressions.html](https://jmeter.apache.org/usermanual/regular_expressions.html)

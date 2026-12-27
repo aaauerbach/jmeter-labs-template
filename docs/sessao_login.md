@@ -2,6 +2,10 @@
 
 Depois do login, o usuário continua autenticado nas páginas seguintes. No JMeter, isso não acontece sozinho. A thread precisa guardar cookie, token ou cabeçalho e reenviar essa prova na próxima requisição.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de escolher o componente certo para cookie, token ou caixa de senha do servidor, correlacionar campo oculto e CSRF, e recusar um plano que tente resolver captcha ou MFA no script.
+
 Na GUI em português, a lista de configuração HTTP mostra estes componentes:
 
 | No menu | Nome em inglês | Papel na sessão |
@@ -202,3 +206,23 @@ Se o login passar e a próxima chamada voltar 401, veja [troubleshooting.md](tro
 - [ ] Assertion de sessão aberta, não só HTTP 200
 - [ ] Cache Manager separado da prova de login
 - [ ] Smoke com 1 usuário antes da carga
+
+## Para revisar
+
+1. Qual componente guarda o cookie, e qual envia o token no cabeçalho?
+2. Por que o valor de `_csrf` gravado no navegador não serve na próxima execução?
+3. O login devolve 200 e a página ainda mostra o formulário. O que a assertion precisa olhar?
+
+## Síntese
+
+- Cookie, token e caixa de senha do servidor pedem componentes diferentes.
+- Campo oculto e CSRF se extraem da resposta anterior. Valor gravado envelhece.
+- Captcha e MFA se combinam com a equipe no ambiente de teste.
+- HTTP 200 no login não prova sessão aberta.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Component Reference: HTTP Cookie Manager, HTTP Header Manager, HTTP Authorization Manager*. [https://jmeter.apache.org/usermanual/component_reference.html](https://jmeter.apache.org/usermanual/component_reference.html)
+- Fielding, R.; Nottingham, M.; Reschke, J. (eds.). *HTTP Semantics*. RFC 9110, IETF, 2022.
+- Barth, A. *HTTP State Management Mechanism*. RFC 6265, IETF, 2011. [https://www.rfc-editor.org/info/rfc6265/](https://www.rfc-editor.org/info/rfc6265/)
+- OWASP. *Cross-Site Request Forgery Prevention Cheat Sheet*. [https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)

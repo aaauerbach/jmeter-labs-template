@@ -2,6 +2,12 @@
 
 Problemas comuns ao usar este template. Voltar ao [índice da documentação](README.md).
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de partir do sintoma, achar a causa mais comum e repetir o smoke com 1 usuário antes de voltar à carga.
+
+Para entender um código HTTP ou um `Non HTTP response code`, veja [status_http.md](status_http.md).
+
 ## CSV não encontrado
 
 **Sintoma:** o JMeter não lê a massa, ou a requisição sai com `${fromPort}` / `${categoryId}` literal.
@@ -153,8 +159,8 @@ Problemas comuns ao usar este template. Voltar ao [índice da documentação](RE
 
 **O que fazer:**
 
-1. No sampler da home, aba **Advanced**, marque **Retrieve All Embedded Resources from HTML Files**.
-2. Marque **Use concurrent pool** e use **Size** `6`.
+1. No sampler da home, aba **Advanced**, marque **Retrieve All Embedded Resources**.
+2. Marque **Parallel downloads. Number:** e use `6`.
 3. Confira se **URLs must match** não está restrito demais.
 4. Rode de novo com 1 usuário. O método está em [recursos_estaticos.md](recursos_estaticos.md).
 
@@ -177,3 +183,15 @@ Problemas comuns ao usar este template. Voltar ao [índice da documentação](RE
 2. Procure `ERROR` e o caminho do CSV.
 3. Rode o mesmo plano na GUI com 1 usuário para ver a resposta.
 4. Volte ao CLI depois que o fluxo unitário passar.
+
+## Síntese
+
+- CSV literal quase sempre é pasta errada no CMD.
+- 401 depois do login quase sempre é token não extraído ou header ausente.
+- HTTP 200 com assertion falha pede leitura do corpo.
+- Proxy e certificado de gravação precisam ser desfeitos.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Getting Started*. [https://jmeter.apache.org/usermanual/get-started.html](https://jmeter.apache.org/usermanual/get-started.html)
+- Apache Software Foundation. *Apache JMeter User's Manual — Component Reference*. [https://jmeter.apache.org/usermanual/component_reference.html](https://jmeter.apache.org/usermanual/component_reference.html)

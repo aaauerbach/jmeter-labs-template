@@ -2,6 +2,10 @@
 
 Um teste bom começa com números justificados. Copiar `threads=50` de outro projeto produz carga, não evidência.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de calcular usuários simultâneos a partir do tráfego, escolher ramp-up, duração e think time, e distinguir modelo fechado de modelo aberto.
+
 Voltar ao [índice](README.md).
 
 ## 1. Colete o tráfego real
@@ -21,7 +25,7 @@ Sem esses dados, rode primeiro um smoke e um baseline. Não invente o pico.
 
 ## 2. Calcule usuários simultâneos
 
-Fórmula prática para modelo fechado, o mesmo usado pelo Thread Group clássico:
+A fórmula abaixo é a lei de Little aplicada a sessões: o número de usuários simultâneos é a taxa de chegada multiplicada pelo tempo que cada um permanece no sistema. Ela vale para o modelo fechado, o mesmo usado pelo Thread Group clássico:
 
 ```
 usuarios = (chegadas_na_hora_de_pico * duracao_da_jornada_em_segundos) / 3600
@@ -101,7 +105,7 @@ Quando o objetivo for taxa de chegada, use:
 - Precise Throughput Timer, com plugin
 - Ultimate Thread Group, para desenhar o perfil
 
-Documente se o teste mede usuários simultâneos ou requisições por segundo. Os dois números não se substituem.
+O Constant Throughput Timer atrasa a thread para não passar da taxa pedida. Ele não cria chegada nova quando o servidor já está lento. Por isso o modelo continua fechado por baixo. Documente se o teste mede usuários simultâneos ou requisições por segundo. Os dois números não se substituem.
 
 ## 8. O que este template usa
 
@@ -139,3 +143,24 @@ Uma loja teve 12 000 sessões no dia de pico. 20% ocorreram entre 20h e 21h. A j
 4. Diga qual think time você usaria em laboratório e em teste real.
 
 Resposta esperada: 2 400 sessões/hora; 160 usuários; ramp-up de 3 a 6 minutos; think time curto no laboratório e 10 a 30 segundos no teste real.
+
+## Para revisar
+
+1. Sem dado de tráfego, qual é o primeiro teste aceitável?
+2. Por que o Constant Throughput Timer não transforma o Thread Group em modelo aberto?
+3. Onde se mede o SLA: no ramp-up ou no platô?
+
+## Síntese
+
+- Sem dado de tráfego, o primeiro teste é smoke e baseline.
+- Usuários simultâneos = chegadas na hora de pico × duração da jornada / 3600.
+- O SLA se mede no platô.
+- Think time muda o throughput do mesmo número de threads.
+
+## Referências
+
+- Little, J. D. C. A proof for the queuing formula: L = λW. *Operations Research*, v. 9, n. 3, 1961.
+- Molyneux, I. *The Art of Application Performance Testing*. 2. ed. O'Reilly, 2014.
+- Apache Software Foundation. *Apache JMeter User's Manual — Best Practices*. [https://jmeter.apache.org/usermanual/best-practices.html](https://jmeter.apache.org/usermanual/best-practices.html)
+- Gatling. *Workload models*. [https://docs.gatling.io/testing-concepts/workload-models/](https://docs.gatling.io/testing-concepts/workload-models/)
+- Meier, J. D. et al. *Performance Testing Guidance for Web Applications*. Microsoft Patterns and Practices, 2007.

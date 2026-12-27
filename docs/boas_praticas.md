@@ -2,6 +2,10 @@
 
 Lista de hábitos que separam um laboratório de um teste que a equipe consegue repetir.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de revisar um plano antes da carga e de reconhecer os hábitos que tornam o resultado repetível.
+
 Voltar ao [índice](README.md).
 
 ## Antes do teste
@@ -75,3 +79,15 @@ Voltar ao [índice](README.md).
 - Declarar sucesso só com média
 - Misturar smoke, carga e breakpoint no mesmo relatório sem separar os grupos
 - Reciclar usuário único em fluxo que trava conta ou estoque
+
+## Síntese
+
+- Objetivo, autorização e smoke vêm antes da carga.
+- Nome de transação, propriedade e assertion fazem o relatório ser lido.
+- GUI não gera carga oficial.
+- Relatório diz o que passou, o que falhou e o que ficou de fora.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Best Practices*. [https://jmeter.apache.org/usermanual/best-practices.html](https://jmeter.apache.org/usermanual/best-practices.html)
+- ISTQB. *Certified Tester Foundation Level Specialist Syllabus — Performance Testing*, versão 2018.

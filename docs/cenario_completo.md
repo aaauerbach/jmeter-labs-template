@@ -2,6 +2,10 @@
 
 Um cenário completo reproduz a jornada do usuário, com dados, correlação, validação e critério de aceite. Os arquivos de `examples/` ensinam cada peça. Os arquivos de `tests/` juntam as peças.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de reconhecer as peças de uma jornada ponta a ponta e de transformar o cenário de estudo no sistema da equipe.
+
 Voltar ao [índice](README.md).
 
 ## O que um cenário completo contém
@@ -117,3 +121,14 @@ Abra o smoke completo na GUI e responda:
 2. Qual CSV alimenta o cartão fictício?
 3. Qual assertion prova que a compra terminou?
 4. Qual Transaction Controller mede a jornada inteira?
+
+## Síntese
+
+- Cenário completo tem objetivo, jornada, massa, correlação, assertion e critério.
+- `examples/` ensina a peça. `tests/` junta a jornada.
+- SLA de 5 segundos do laboratório não é o SLA do sistema da equipe.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Building a Test Plan*. [https://jmeter.apache.org/usermanual/build-web-test-plan.html](https://jmeter.apache.org/usermanual/build-web-test-plan.html)
+- Molyneux, I. *The Art of Application Performance Testing*. 2. ed. O'Reilly, 2014.

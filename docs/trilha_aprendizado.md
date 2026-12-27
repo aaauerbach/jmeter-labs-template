@@ -4,6 +4,10 @@ Este repositório foi montado como material de aula. Siga a trilha na ordem. Cad
 
 Voltar ao [índice](README.md).
 
+## Objetivos
+
+Ao final da trilha, você será capaz de montar, executar e relatar um teste de performance com JMeter, do smoke ao relatório repetível.
+
 ## Como usar esta trilha
 
 - Iniciante: etapas 1 a 6.
@@ -21,6 +25,7 @@ Quando a equipe for abrir um projeto novo, use a branch `projeto-base`. Ela cont
 
 ### 1. Preparar o laboratório
 
+- Leia [fundamentos_performance.md](fundamentos_performance.md).
 - Leia [pre_requisitos.md](pre_requisitos.md).
 - Confirme `java -version` e `"C:\jmeter\bin\jmeter.bat" -v`.
 - Exercício: abra a GUI com `"C:\jmeter\bin\jmeter.bat"`.
@@ -41,7 +46,7 @@ scripts\executar.cmd examples\smoke smoke_blazedemo.jmx
 
 ### 4. Abrir o plano na GUI
 
-- Leia [montar_plano_na_gui.md](montar_plano_na_gui.md).
+- Leia [componentes_jmeter.md](componentes_jmeter.md) e [montar_plano_na_gui.md](montar_plano_na_gui.md).
 - Exercício: abra o smoke, identifique Thread Group, HTTP Defaults, CSV, sampler e assertion.
 
 ### 5. Entender as estratégias
@@ -52,7 +57,9 @@ scripts\executar.cmd examples\smoke smoke_blazedemo.jmx
 ### 6. Ler o resultado
 
 - Leia [analisar_resultados.md](analisar_resultados.md).
+- Leia [indicadores_performance.md](indicadores_performance.md) e [defeitos_performance.md](defeitos_performance.md).
 - Exercício: no dashboard HTML, anote p95, taxa de erro e throughput do smoke.
+- Exercício: no `.jtl`, compare `Connect`, `Latency` e `elapsed` de uma amostra e diga onde o tempo foi gasto.
 
 ## Nível 2 — Intermediário
 
@@ -143,3 +150,8 @@ Você concluiu a trilha quando consegue:
 4. Preencher um plano de teste com carga justificada.
 5. Recusar carga alta em site compartilhado.
 6. Concluir a [prova de autonomia](../atividades/12_prova_de_autonomia.md) com relatório repetível.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual*. [https://jmeter.apache.org/usermanual/](https://jmeter.apache.org/usermanual/)
+- ISTQB. *Certified Tester Foundation Level Specialist Syllabus — Performance Testing*, versão 2018.

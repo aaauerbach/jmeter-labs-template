@@ -1,6 +1,10 @@
 # Montar um plano na GUI
 
-Este guia ensina a construir um plano do zero. Os arquivos em `examples/` e `tests/` já vêm prontos; aqui você aprende a chegar neles com as próprias mãos.
+Este capítulo ensina a construir um plano do zero. Os arquivos em `examples/` e `tests/` já vêm prontos; aqui você aprende a chegar neles com as próprias mãos.
+
+## Objetivos
+
+Ao final deste capítulo, você será capaz de montar um plano HTTP com Thread Group, defaults, CSV, sampler, assertion, think time e Transaction Controller, e de salvar esse plano para o smoke com 1 usuário.
 
 Voltar ao [índice](README.md).
 
@@ -61,7 +65,7 @@ Exemplo de busca no BlazeDemo:
 
 Dê nomes de transação, não nomes genéricos. `POST Buscar voos` é melhor do que `HTTP Request`.
 
-Se o objetivo for o carregamento da página, abra o sampler da home, vá em **Advanced**, marque **Retrieve All Embedded Resources from HTML Files**, marque **Use concurrent pool** e use tamanho `6`. O método está em [recursos_estaticos.md](recursos_estaticos.md). Os exemplos deste template medem a jornada e deixam essa opção desligada.
+Se o objetivo for o carregamento da página, abra o sampler da home, vá em **Advanced**, marque **Retrieve All Embedded Resources**, marque **Parallel downloads. Number:** e use `6`. O método está em [recursos_estaticos.md](recursos_estaticos.md). Os exemplos deste template medem a jornada e deixam essa opção desligada.
 
 ## 6. CSV Data Set Config
 
@@ -151,5 +155,17 @@ Antes do CLI, desabilite listeners pesados. O resultado oficial sai em `.jtl` e 
 5. Rode com 1 usuário na GUI.
 6. Compare com `examples/smoke/smoke_blazedemo.jmx`.
 7. Depois compare com a jornada completa em `tests/smoke/smoke_blazedemo_compra.jmx`.
+
+## Síntese
+
+- A GUI serve para montar e depurar. A carga roda em CLI.
+- Host, threads e duração ficam em `${__P(...)}`.
+- Correlação e assertion ficam dentro do sampler que elas leem.
+- Smoke com 1 usuário vem antes de qualquer carga.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Building a Test Plan*. [https://jmeter.apache.org/usermanual/build-web-test-plan.html](https://jmeter.apache.org/usermanual/build-web-test-plan.html)
+- Apache Software Foundation. *Apache JMeter User's Manual — Component Reference*. [https://jmeter.apache.org/usermanual/component_reference.html](https://jmeter.apache.org/usermanual/component_reference.html)
 
 Próximo passo: [cenario_completo.md](cenario_completo.md).

@@ -1,6 +1,10 @@
 # Avançado: CI, Maven, Taurus e monitoramento
 
-Este guia é o passo seguinte, depois que a equipe já monta JMX, roda CLI e lê p95. Nada aqui é obrigatório para o primeiro laboratório.
+Este capítulo é o passo seguinte, depois que a equipe já monta JMX, roda CLI e lê p95. Nada aqui é obrigatório para o primeiro laboratório.
+
+## Objetivos
+
+Ao final deste capítulo, você será capaz de descrever um gate de smoke no CI, trocar o ambiente por propriedade e dizer quando Maven, Taurus, monitoramento ao vivo ou teste distribuído entram no trabalho.
 
 Voltar ao [índice](README.md).
 
@@ -124,3 +128,16 @@ Desenhe o pipeline da equipe:
 - qual plano roda à noite
 - qual SLA falha o job
 - onde o HTML fica publicado
+
+## Síntese
+
+- O primeiro passo no CI é o smoke, com falha se houver erro ou se o p95 passar do SLA.
+- Host e carga vêm de propriedade, não de edição do JMX.
+- Maven e Taurus executam o mesmo `.jmx`. O aluno ainda precisa saber ler o plano.
+- Teste distribuído só entra depois de calibrar o gerador.
+
+## Referências
+
+- Apache Software Foundation. *Apache JMeter User's Manual — Remote Testing* e *Generating Report Dashboard*. [https://jmeter.apache.org/usermanual/](https://jmeter.apache.org/usermanual/)
+- jmeter-maven-plugin. [https://github.com/jmeter-maven-plugin/jmeter-maven-plugin](https://github.com/jmeter-maven-plugin/jmeter-maven-plugin)
+- Taurus. *Documentation*. [https://gettaurus.org/docs/](https://gettaurus.org/docs/)

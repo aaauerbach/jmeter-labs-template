@@ -2,7 +2,7 @@
 
 Template didático para montar, executar e reutilizar testes de performance com **Apache JMeter**.
 
-O material cobre o caminho do primeiro smoke até o cenário completo de equipe: plano de teste, GUI, CSV, correlação, assertions, CLI, leitura de p95 e atividades para aplicar o método.
+O material cobre o caminho do primeiro smoke até o cenário completo de equipe: fundamentos, plano de teste, GUI, CSV, correlação, assertions, CLI, leitura de p95 e atividades para aplicar o método. O livro em PDF está em `docs/livro/`.
 
 ## Por onde começar
 
@@ -92,6 +92,7 @@ Os sites usados são ambientes públicos de estudo. Mantenha a carga baixa. Veja
 | Guia | Conteúdo |
 | --- | --- |
 | [docs/README.md](docs/README.md) | Índice e ordem de estudo |
+| [docs/livro/](docs/livro/README.md) | Todos os guias em um livro PDF para imprimir |
 | [docs/trilha_aprendizado.md](docs/trilha_aprendizado.md) | Trilha do iniciante ao avançado |
 | [atividades/README.md](atividades/README.md) | Exercícios para aplicar o que foi estudado |
 | [docs/pre_requisitos.md](docs/pre_requisitos.md) | Java, JMeter e pasta `C:\jmeter` |
@@ -99,6 +100,9 @@ Os sites usados são ambientes públicos de estudo. Mantenha a carga baixa. Veja
 | [docs/dimensionar_carga.md](docs/dimensionar_carga.md) | Threads, ramp-up, think time e duração |
 | [docs/cenario_completo.md](docs/cenario_completo.md) | Jornadas ponta a ponta em `tests/` |
 | [docs/analisar_resultados.md](docs/analisar_resultados.md) | p95, p99, erro e dashboard |
+| [docs/indicadores_performance.md](docs/indicadores_performance.md) | Indicadores, latência, largura de banda e termos |
+| [docs/status_http.md](docs/status_http.md) | Códigos HTTP e erros sem resposta |
+| [docs/defeitos_performance.md](docs/defeitos_performance.md) | Defeitos de performance, funcionais, estruturais e de segurança |
 | [docs/como_rodar_exemplos.md](docs/como_rodar_exemplos.md) | Aulas curtas em `examples/` |
 | [docs/como_rodar_testes.md](docs/como_rodar_testes.md) | Cenários completos em `tests/` |
 | [docs/recursos_estaticos.md](docs/recursos_estaticos.md) | CSS, JS, imagens e filtros da gravação |

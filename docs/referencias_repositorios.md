@@ -2,6 +2,10 @@
 
 Este template foi comparado com repositórios públicos conhecidos. A ideia foi trazer o que ajuda uma equipe a estudar e repetir testes, sem transformar o laboratório Windows/JMeter em um framework obrigatório de Maven ou nuvem.
 
+## Objetivos
+
+Ao final deste capítulo, você será capaz de reconhecer os padrões que este template aproveitou da comunidade e de decidir o que entra agora e o que fica para depois.
+
 Voltar ao [índice](README.md).
 
 ## O que foi estudado
@@ -57,3 +61,10 @@ Esses temas estão em [avancado_ci_maven_taurus.md](avancado_ci_maven_taurus.md)
 - [Taurus documentation](https://gettaurus.org/docs/)
 - [JMeter Maven Plugin](https://github.com/jmeter-maven-plugin/jmeter-maven-plugin)
 - [Grafana types of load testing](https://grafana.com/load-testing/types-of-load-testing/)
+
+## Síntese
+
+- Estudo e projeto ficam em pastas diferentes.
+- Carga e host se parametrizam. Massa fica fora do JMX.
+- GUI monta. CLI mede. Dashboard registra.
+- Maven, Grafana e teste distribuído entram depois do relatório nativo.
