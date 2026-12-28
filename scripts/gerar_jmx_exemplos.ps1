@@ -1,6 +1,6 @@
 # Gera os planos JMX didaticos em examples/. Uso interno do template.
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Alex\Documents\jmeter-labs-template'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 
 function Esc([string]$s) {
   if ($null -eq $s) { return '' }

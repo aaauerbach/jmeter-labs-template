@@ -1,7 +1,7 @@
 # Gera o esqueleto, a gravacao limpa e os cenarios completos de tests/.
 # Uso interno de manutencao do template.
 $ErrorActionPreference = 'Stop'
-$root = 'C:\Users\Alex\Documents\jmeter-labs-template'
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 
 function Esc([string]$s) {
   if ($null -eq $s) { return '' }

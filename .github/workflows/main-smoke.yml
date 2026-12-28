@@ -1,0 +1,80 @@
+name: Smoke na main
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Instalar JMeter 5.6.3
+        shell: pwsh
+        run: |
+          $download = Join-Path $env:RUNNER_TEMP 'apache-jmeter-5.6.3.zip'
+          Invoke-WebRequest `
+            -Uri 'https://archive.apache.org/dist/jmeter/binaries/apache-jmeter-5.6.3.zip' `
+            -OutFile $download
+
+          Expand-Archive -Path $download -DestinationPath $env:RUNNER_TEMP -Force
+          $jmeter = Join-Path $env:RUNNER_TEMP 'apache-jmeter-5.6.3'
+
+          "JMETER_HOME_OVERRIDE=$jmeter" >> $env:GITHUB_ENV
+
+      - name: Validar estrutura
+        shell: pwsh
+        run: ./scripts/validar_repositorio.ps1
+
+      - name: Executar smoke com 1 usuario
+        shell: cmd
+        run: scripts\executar.cmd tests\smoke smoke_blazedemo_compra.jmx -Jthreads=1 -Jrampup=1 -Jloops=1
+
+      - name: Validar resultado do smoke
+        if: always()
+        shell: pwsh
+        run: |
+          $jtl = Get-ChildItem -Path ./results -Filter resultado.jtl -Recurse |
+            Sort-Object LastWriteTime -Descending |
+            Select-Object -First 1
+
+          if (-not $jtl) {
+            Write-Error 'Nenhum resultado JTL foi encontrado.'
+            exit 1
+          }
+
+          $rows = Import-Csv -LiteralPath $jtl.FullName
+          $failed = @($rows | Where-Object { $_.success -ne 'true' })
+
+          if ($failed.Count -gt 0) {
+            $failed | Format-Table label,responseCode,failureMessage -AutoSize
+            Write-Error "Smoke falhou: $($failed.Count) amostra(s) com erro."
+            exit 1
+          }
+
+          Write-Host "Smoke passou: $($rows.Count) amostra(s), erro zero."
+
+      - name: Publicar evidencias
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-main-evidencias
+          path: |
+            results/
+            reports/
+          if-no-files-found: warn
